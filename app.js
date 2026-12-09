@@ -249,7 +249,7 @@
             </a>
             <div><h4>${esc(hero.title)}</h4><a class="patch-profile-link" href="${esc(heroUrl(hero.id).href)}" data-hero="${esc(hero.id)}">スキル表を見る →</a></div>
           </div>
-          <div class="notice-block patch-card-notes">${is115 ? summary115(groups) : patchSummary(groups)}</div>
+          <div class="notice-block patch-card-notes">${is115 ? `${s115.reasons?.[hero.id] ? `<div class="s115-reason"><h5>調整理由</h5><p>${esc(s115.reasons[hero.id])}</p></div>` : ""}${summary115(groups)}` : patchSummary(groups)}</div>
         </article>`).join("")}
       </section>`;
     }).join("");
@@ -258,7 +258,7 @@
       <nav class="breadcrumb" aria-label="現在のページ"><a href="${esc(heroUrl().href)}" data-home>← キャラクター一覧</a><span>/</span><strong>シーズン${is115 ? "11.5" : "11"}の調整一覧</strong></nav>
       <div class="patch-directory-heading"><h2 id="patch-directory-title">シーズン${is115 ? "11.5" : "11"}の調整一覧</h2>
       ${is115 ? `<p>${status115()} 対象 ${changedHeroes.length}件（デッドプールはロール別）／ ${esc(date115())} ／ 更新 ${esc(s115.updated)}</p>
-      ${versionLink115()} ${directoryLegend115()}<p class="s115-source-note">注：ゴアの Living Abyss の変更前CDは、公式11.5ノートの12秒と既存スキル表の13秒で不一致。現行ゲームでの値は要確認。</p> <a class="source-pill" href="${esc(patchUrl().href)}" data-patches>シーズン11の調整一覧</a>`
+      ${versionLink115()} <small>調整理由は公式ノートの要約</small> ${directoryLegend115()}<p class="s115-source-note">注：ゴアの Living Abyss の変更前CDは、公式11.5ノートの12秒と既存スキル表の13秒で不一致。現行ゲームでの値は要確認。</p> <a class="source-pill" href="${esc(patchUrl().href)}" data-patches>シーズン11の調整一覧</a>`
       : `${patchLegend()}${s115 ? `<a class="source-pill" href="${esc(patchUrl("season-11-5").href)}" data-patches>シーズン11.5の調整一覧</a>` : ""}`}</div>
       ${sections || '<p class="empty">調整内容はまだ登録されていません。</p>'}
       ${footer()}

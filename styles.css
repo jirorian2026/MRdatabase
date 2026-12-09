@@ -341,3 +341,12 @@ a.source-pill:hover { text-decoration:underline; }
   .skill-table thead th { color:#111; background:#eee; }
   .skill-table tr,.skill-table .enhanced { background:#fff!important; break-inside:avoid; }
 }
+
+/* Season 11.5: preserve the dark shell and mark only change values. */
+.s115-status{display:inline-block;box-sizing:border-box;padding:1px 7px;border:1px solid #a9bfdf66;border-radius:5px;color:#c1d6fd;white-space:nowrap;font-size:.78rem;line-height:1.5;vertical-align:middle;font-weight:750}
+.s115-primary{border-color:#83a9e8}.s115-tiny{display:inline-block;color:#c1d6fd;font-size:.72rem}
+.s115-inline{margin-top:8px;padding:6px 0 0;border-top:1px solid var(--line);color:inherit;text-align:left}
+.s115-inline p,.s115-table-notice{margin-block:4px}.s115-inline-label,.s115-condition{display:block;color:#c1d6fd;font-size:.82rem;font-weight:650}
+.s115-summary dd{color:var(--text);overflow-wrap:anywhere}
+.s115-summary .history-new{color:#ffb35c}.s115-summary .history-mixed{color:inherit}
+@media print{.s115-status,.s115-tiny,.s115-inline-label,.s115-condition{color:#264361}.s115-summary .history-new{color:#9a4f00}}

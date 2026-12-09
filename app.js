@@ -1,5 +1,36 @@
 (() => {
   const data = window.MR_WIKI_DATA;
+  const s115 = window.MR_S115;
+  const state115 = () => !s115 ? "" : s115.appliesAt && Date.now() >= Date.parse(s115.appliesAt) ? "適用済み" : "適用予定";
+  const s115Source = "season-115";
+  const status115 = () => `<span class="s115-status">${esc(state115())}</span>`;
+  const date115 = () => s115.appliesAt
+    ? new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",dateStyle:"medium",timeStyle:"short"}).format(new Date(s115.appliesAt)) + " JST"
+    : "12月11日（UTC）、適用時刻は未確認";
+  const changes115 = (hero) => s115?.matchups[hero.id] || [];
+  const directoryLegend115 = () => `<p class="patch-legend"><span class="history-buff">強化</span><span class="history-nerf">弱体化・削除</span><span class="history-new">新規効果</span><span>変更前 → 変更後</span></p>`;
+  // The advance preview never rewrites Season 11 data.
+  const key115 = (v) => String(v || "").toLowerCase().replace(/[^a-z]/g,"");
+  const ruleMatches = (change, entry) => (change.bind || [change.ability]).some((name) =>
+    key115(name) && key115(name) === key115(entry.en || entry.name));
+  const row115 = (hero, entry, target = "normal") => {
+    const rows = changes115(hero).filter(c => ruleMatches(c,entry) && (c.target || "normal") === target);
+    return rows.length ? `<aside class="s115-inline"><span class="s115-inline-label">11.5 ${esc(state115())}</span>${rows.map(c=>`<p>${c.teamUp ? `<small class="s115-condition">${esc(c.teamUp)}選択時のみ</small>` : ""}${change115Text(c)}</p>`).join("")}</aside>` : "";
+  };
+  const change115Text = (c) => {
+    const value = c.new || c.text;
+    const pos = c.new && (c.text || "").lastIndexOf(c.new);
+    if (c.old || c.new) {
+      const clean = pos >= 0 && c.text?.includes("→");
+      if (clean) return esc(c.text.slice(0,pos)) + `<span class="history-${esc(c.kind)}">${esc(c.new)}</span>` + esc(c.text.slice(pos+c.new.length));
+      if (!c.old && c.text?.includes(c.new)) return esc(c.text).replace(esc(c.new), `<span class="history-${esc(c.kind)}">${esc(c.new)}</span>`);
+      return `${c.text ? esc(c.text) + "：" : ""}${c.old ? esc(c.old) + " → " : ""}<span class="history-${esc(c.kind)}">${esc(c.new || "削除")}</span>`;
+    }
+    return esc(value);
+  };
+  const summary115 = rows => `<dl class="patch-summary s115-summary">${rows.map(c=>`<div><dt>${c.key ? `<kbd>${esc(c.key)}</kbd> `:""}${esc(c.ability)}${c.teamUp ? `<small class="s115-condition">${esc(c.teamUp)}選択時のみ</small>`:""}</dt><dd>${change115Text(c)}</dd></div>`).join("")}</dl>`;
+  const versionLink115 = () => `<a class="source-pill" href="${esc(s115.url)}" target="_blank" rel="noreferrer">11.5 公式バランスノート</a>`;
+
   let selectedRole = "all";
   let query = "";
   const routeFromLocation = () => {
@@ -40,9 +71,9 @@
     else url.searchParams.delete("hero");
     return url;
   };
-  const patchUrl = () => {
+  const patchUrl = (season = "season-11") => {
     const url = heroUrl();
-    url.searchParams.set("page", "season-11");
+    url.searchParams.set("page", season);
     return url;
   };
 
@@ -51,7 +82,7 @@
     return `<a class="hero-card ${role.color}" href="${esc(heroUrl(hero.id).href)}" data-hero="${esc(hero.id)}">
       ${portraitMarkup(hero)}
       <span class="hero-card-body">
-        <strong>${esc(hero.name)}</strong>
+        <strong>${esc(hero.name)}${hero.preview115 ? ` <small class="s115-tiny">${esc(state115())}</small>` : ""}</strong>
         <span class="role-label">${esc(role.label)}</span>
       </span>
     </a>`;
@@ -91,6 +122,8 @@
             <button class="role-tab" data-role="all" aria-pressed="${selectedRole === "all"}">すべて</button>
             ${Object.entries(data.roles).map(([id, role]) => `<button class="role-tab ${role.color}" data-role="${id}" aria-pressed="${selectedRole === id}">${esc(role.label)}</button>`).join("")}
           </div>
+          ${s115 ? `<a class="patch-entry s115-primary" href="${esc(patchUrl("season-11-5").href)}" data-patches>
+            <span>シーズン11.5の調整一覧</span>${status115()}</a>` : ""}
           <a class="patch-entry" href="${esc(patchUrl().href)}" data-patches>
             <span>シーズン11の調整一覧はこちら</span><span class="patch-entry-arrow" aria-hidden="true">→</span>
           </a>
@@ -163,9 +196,9 @@
           ${hero.skills.map((skill) => `<tr role="row">
             <td class="skill-key" role="cell"><kbd>${esc(skill.key)}</kbd></td>
             <th class="skill-name" scope="row" role="rowheader"><strong>${esc(skill.name)}</strong>${skill.en && skill.en !== skill.name ? `<small>${esc(skill.en)}</small>` : ""}${skill.form ? `<small class="skill-form">${esc(skill.form)}</small>` : ""}</th>
-            <td class="skill-normal" role="cell">${showEnhancement ? '<span class="mobile-label" aria-hidden="true">通常</span>' : ""}${skillLines(skill.normal)}</td>
-            ${showEnhancement ? `<td class="enhanced" role="cell"><span class="mobile-label" aria-hidden="true">F強化後</span>${skillLines(skill.enhanced)}</td>` : ""}
-            <td class="cooldown" role="cell"><span class="mobile-label" aria-hidden="true">CD</span>${skillLine(skill.cooldown || "—")}</td>
+            <td class="skill-normal" role="cell">${showEnhancement ? '<span class="mobile-label" aria-hidden="true">通常</span>' : ""}${skillLines(skill.normal)}${row115(hero,skill)}</td>
+            ${showEnhancement ? `<td class="enhanced" role="cell"><span class="mobile-label" aria-hidden="true">F強化後</span>${skillLines(skill.enhanced)}${row115(hero,skill,"enhanced")}</td>` : ""}
+            <td class="cooldown" role="cell"><span class="mobile-label" aria-hidden="true">CD</span>${skillLine(skill.cooldown || "—")}${row115(hero,skill,"cooldown")}</td>
             ${showSources ? `<td class="skill-sources" role="cell">${sourceLinks(skill.sourceIds)}</td>` : ""}
           </tr>`).join("")}
         </tbody>
@@ -200,8 +233,8 @@
       ${patchSummary(groups)}
     </section>` : "";
 
-  const patchDirectory = () => {
-    const changedHeroes = data.heroes.map((hero) => ({ hero, groups: patchGroups(hero) }))
+  const patchDirectory = (is115 = false) => {
+    const changedHeroes = data.heroes.map((hero) => ({ hero, groups: is115 ? changes115(hero) : oldGroups(hero) }))
       .filter(({ groups }) => groups.length);
     const sections = Object.entries(data.roles).map(([id, role]) => {
       const entries = changedHeroes.filter(({ hero }) => hero.role === id)
@@ -216,20 +249,23 @@
             </a>
             <div><h4>${esc(hero.title)}</h4><a class="patch-profile-link" href="${esc(heroUrl(hero.id).href)}" data-hero="${esc(hero.id)}">スキル表を見る →</a></div>
           </div>
-          <div class="notice-block patch-card-notes">${patchSummary(groups)}</div>
+          <div class="notice-block patch-card-notes">${is115 ? summary115(groups) : patchSummary(groups)}</div>
         </article>`).join("")}
       </section>`;
     }).join("");
     return `<main id="app" class="shell profile-shell">
       <header class="masthead compact"><a class="brand back-home" href="${esc(heroUrl().href)}" data-home aria-label="キャラクター一覧へ戻る"><img class="brand-logo" src="./marvel-rivals-logo.png" alt=""><h1>スキルデータベース</h1></a><div class="season-stamp"><span>DATA SET</span><strong>${esc(data.site.season)}</strong><small>更新 ${esc(data.site.lastUpdated)}</small></div></header>
-      <nav class="breadcrumb" aria-label="現在のページ"><a href="${esc(heroUrl().href)}" data-home>← キャラクター一覧</a><span>/</span><strong>シーズン11の調整一覧</strong></nav>
-      <div class="patch-directory-heading"><h2 id="patch-directory-title">シーズン11の調整一覧</h2>${patchLegend()}</div>
+      <nav class="breadcrumb" aria-label="現在のページ"><a href="${esc(heroUrl().href)}" data-home>← キャラクター一覧</a><span>/</span><strong>シーズン${is115 ? "11.5" : "11"}の調整一覧</strong></nav>
+      <div class="patch-directory-heading"><h2 id="patch-directory-title">シーズン${is115 ? "11.5" : "11"}の調整一覧</h2>
+      ${is115 ? `<p>${status115()} 対象 ${changedHeroes.length}件（デッドプールはロール別）／ ${esc(date115())} ／ 更新 ${esc(s115.updated)}</p>
+      ${versionLink115()} ${directoryLegend115()}<p class="s115-source-note">注：ゴアの Living Abyss の変更前CDは、公式11.5ノートの12秒と既存スキル表の13秒で不一致。現行ゲームでの値は要確認。</p> <a class="source-pill" href="${esc(patchUrl().href)}" data-patches>シーズン11の調整一覧</a>`
+      : `${patchLegend()}${s115 ? `<a class="source-pill" href="${esc(patchUrl("season-11-5").href)}" data-patches>シーズン11.5の調整一覧</a>` : ""}`}</div>
       ${sections || '<p class="empty">調整内容はまだ登録されていません。</p>'}
       ${footer()}
     </main>`;
   };
 
-  const teamupList = (teamups = []) => teamups.length ? `
+  const teamupList = (hero, teamups = []) => teamups.length ? `
     <section class="content-block">
       <div class="block-heading"><h3>連携スキル</h3></div>
       <div class="teamup-list">
@@ -242,7 +278,7 @@
               ${item.cooldown ? `<span>CD ${skillLine(item.cooldown)}</span>` : ""}
             </div>` : ""}
           </div>
-          <div class="teamup-details">${skillLines(item.lines || item.detail)}</div>
+          <div class="teamup-details">${skillLines(item.lines || item.detail)}${row115(hero,item)}${row115(hero,item,"cooldown")}</div>
           <div>${sourceLinks(item.sourceIds)}</div>
         </article>`).join("")}
       </div>
@@ -275,23 +311,24 @@
   };
 
   const balanceHistory = (hero) => {
-    const records = window.MR_BALANCE_HISTORY?.[hero.id] || [];
+    const records = [...(window.MR_BALANCE_HISTORY?.[hero.id] || [])];
+    if (changes115(hero).length) records.unshift({ season:"Season 11.5", date:s115.date, url:s115.url, notes115:true, changes:changes115(hero) });
     const seasons = [...new Set(records.map((record) => record.season))];
     const labels = { buff: "強化", nerf: "弱体化・削除", new: "新規・仕様追加" };
     return `<section class="content-block balance-history" aria-labelledby="history-title">
       <div class="block-heading">
         <h3 id="history-title">過去のバランス調整履歴</h3>
         <p class="history-legend"><span class="history-buff">強化</span><span class="history-nerf">弱体化・削除</span><span class="history-new">新規・仕様追加</span></p>
-        <p>キーは現在のスキル表で確認できたものを表示しています。公式情報の確認日 2026-11-23</p>
+        <p>キーは現在のスキル表で確認できたものを表示しています。公式情報の確認日 ${esc(s115?.updated || "2026-11-23")}</p>
       </div>
       ${seasons.length ? seasons.map((season) => `<section class="history-season">
-        <h4>${esc(season)}</h4>
+        <h4>${esc(season)} ${season === "Season 11.5" ? status115() : ""}</h4>
         ${records.filter((record) => record.season === season).map((record) => `<article class="history-patch">
           <div class="history-patch-heading"><time datetime="${esc(record.date)}">${esc(record.date)}</time><a href="${esc(record.url)}" target="_blank" rel="noreferrer">公式パッチノート ↗</a></div>
-          <ul>${record.changes.map((change) => `<li>
+          ${record.notes115 ? summary115(record.changes) : `<ul>${record.changes.map((change) => `<li>
             <div class="history-skill">${change.key ? `<kbd>${esc(change.key)}</kbd> ` : ""}<strong>${esc(change.skill)}</strong></div>
             <p><span class="visually-hidden">${esc(labels[change.kind])} </span>${historyChangeText(change)}</p>
-          </li>`).join("")}</ul>
+          </li>`).join("")}</ul>`}
         </article>`).join("")}
       </section>`).join("") : '<p class="history-empty">確認済みの調整履歴はまだ登録されていません。</p>'}
     </section>`;
@@ -301,17 +338,22 @@
     const role = data.roles[hero.role];
     const hasTests = hero.tests && hero.tests.length;
     const heroLinks = sourceLinks(hero.sourceIds);
-    const changes = patchGroups(hero);
+    const changes = oldGroups(hero);
+    const p115 = changes115(hero);
+    const statsNotice = !hero.preview115 && p115.length && state115() === "適用予定" ?
+      '<p class="availability s115-table-notice">スキル表の通常・F強化後の数値はシーズン11の現行値です。11.5の変更は各行に別記しています。</p>' : "";
     return `<main id="app" class="shell profile-shell">
       <header class="masthead compact"><a class="brand back-home" href="${esc(heroUrl().href)}" data-home aria-label="キャラクター一覧へ戻る"><img class="brand-logo" src="./marvel-rivals-logo.png" alt=""><h1>スキルデータベース</h1></a><div class="season-stamp"><span>DATA SET</span><strong>${esc(data.site.season)}</strong><small>更新 ${esc(data.site.lastUpdated)}</small></div></header>
       <nav class="breadcrumb" aria-label="現在のページ"><a href="${esc(heroUrl().href)}" data-home>← キャラクター一覧</a><span>/</span><span>${esc(role.label)}</span><span>/</span><strong>${esc(hero.title)}</strong></nav>
       <section class="profile-hero ${role.color}${heroLinks ? "" : " without-source-box"}">
         <div class="profile-portrait">${portraitMarkup(hero)}</div>
-        <div class="profile-title"><p class="eyebrow">${esc(role.en)} / ${esc(hero.season)}</p><h2>${esc(hero.title)}</h2>${hero.summary ? `<p>${esc(hero.summary)}</p>` : ""}<div class="profile-badges"><span class="role-badge">${esc(role.label)}</span>${hero.statusLabel ? `<span class="verification">${esc(hero.statusLabel)}</span>` : ""}<span>最終更新 ${esc(hero.lastUpdated)}</span></div></div>
+        <div class="profile-title"><p class="eyebrow">${esc(role.en)} / ${esc(hero.preview115 || (p115.length && state115() === "適用済み") ? "Season 11.5" : hero.season)} ${hero.preview115 ? status115() : ""}</p><h2>${esc(hero.title)}</h2>${hero.summary ? `<p>${esc(hero.summary)}</p>` : ""}<div class="profile-badges"><span class="role-badge">${esc(role.label)}</span>${hero.statusLabel ? `<span class="verification">${esc(hero.statusLabel)}</span>` : ""}<span>最終更新 ${esc(p115.length ? s115.updated : hero.lastUpdated)}</span></div></div>
         ${heroLinks ? `<aside class="source-box"><strong>公式資料</strong><div>${heroLinks}</div></aside>` : ""}
       </section>
       ${hero.availability ? `<p class="availability">${esc(hero.availability)}</p>` : ""}
-      ${hero.quickFacts?.length ? `<section class="facts-grid">${hero.quickFacts.map((fact) => `<div><span>${esc(fact.label)}</span><strong>${esc(fact.value)}</strong></div>`).join("")}</section>` : ""}
+      ${hero.quickFacts?.length ? `<section class="facts-grid">${hero.quickFacts.map((fact) => `<div><span>${esc(fact.label)}</span><strong>${esc(fact.value)}</strong>${fact.label === "基礎HP" && hero.id === "groot" ? `<small class="s115-inline-label">11.5 ${esc(state115())}：<span class="history-nerf">825</span></small>` : ""}</div>`).join("")}</section>` : ""}
+      ${p115.length ? `<section class="content-block notice-block" aria-labelledby="s115-title"><h3 id="s115-title">シーズン11.5の調整 ${status115()}</h3>${directoryLegend115()}${summary115(p115)}<p>${versionLink115()} <a class="source-pill" href="${esc(patchUrl("season-11-5").href)}" data-patches>全キャラクターの調整一覧</a></p></section>` : ""}
+      ${statsNotice}
       ${patchNotes(changes)}
       ${hero.skills?.length ? `<section class="content-block">
         <div class="block-heading">
@@ -320,7 +362,7 @@
         </div>
         ${skillTable(hero)}
       </section>` : ""}
-      ${teamupList(hero.teamups)}
+      ${teamupList(hero,hero.teamups)}
       ${hasTests ? `<section class="content-block"><div class="block-heading"><h3>実測ダメージ</h3></div><div class="test-grid">${hero.tests.map((test) => `<article class="test-card"><span>${esc(test.condition)}</span><strong>${esc(test.label)}</strong><b>${esc(test.value)} <small>ダメージ</small></b><p>${esc(test.detail)}</p></article>`).join("")}</div></section>` : ""}
       ${balanceHistory(hero)}
       ${sourceDirectory(hero)}
@@ -330,7 +372,7 @@
 
   const sourceDirectory = (hero) => {
     const entries = [...(hero.skills || []), ...(hero.teamups || [])];
-    const ids = [...(hero.sourceIds || []), ...entries.flatMap((entry) => entry.sourceIds || [])];
+    const ids = [...(changes115(hero).length ? [s115Source] : []), ...(hero.sourceIds || []), ...entries.flatMap((entry) => entry.sourceIds || [])];
     const sources = linkedSources(ids);
     if (!sources.length) return "";
     return `<section class="source-directory">
@@ -346,9 +388,25 @@
   };
   const footer = () => `<footer><span>${esc(data.site.disclaimer)}</span><span>© personal reference only</span></footer>`;
 
+  const s11Groups = new Map(data.heroes.map(h=>[h.id,patchGroups(h)]));
+  const oldGroups = hero => s11Groups.get(hero.id) || [];
+  let liveApplied = false;
+  const refreshSeason = () => {
+    if (liveApplied || state115() !== "適用済み") return;
+    liveApplied = true;
+    data.site.season = "Season 11.5";
+    data.site.lastUpdated = s115.updated;
+    window.MR_ACTIVATE_115?.();
+    document.title = "MARVEL RIVALS | Season 11.5";
+  };
+  if (s115?.appliesAt && Date.parse(s115.appliesAt) > Date.now()) {
+    const wake = () => { const ms=Date.parse(s115.appliesAt)-Date.now(); if(ms>0) setTimeout(wake,Math.min(ms,2147483647)); else render(); };
+    setTimeout(wake,Math.min(Date.parse(s115.appliesAt)-Date.now(),2147483647));
+  }
   const render = () => {
+    refreshSeason();
     const hero = getHero(currentRoute.heroId);
-    document.querySelector("#app").outerHTML = hero ? profile(hero) : currentRoute.page === "season-11" ? patchDirectory() : home();
+    document.querySelector("#app").outerHTML = hero ? profile(hero) : currentRoute.page === "season-11" ? patchDirectory() : currentRoute.page === "season-11-5" && s115 ? patchDirectory(true) : home();
     bind();
   };
 

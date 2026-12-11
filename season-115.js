@@ -1281,19 +1281,159 @@ window.MR_S115 = {
     {id:"official-dracula-art",label:"Marvel Rivals 公式投稿（ドラキュラ画像）",shortLabel:"画像",type:"公式",url:"https://bsky.app/profile/marvelrivalsglobal.bsky.social/post/3n46d6k73xs23"}
   );
   d.portraits.dracula={image:"./assets/dracula-close.jpg?v=115-1",source:"https://bsky.app/profile/marvelrivalsglobal.bsky.social/post/3n46d6k73xs23"};
-  const draft=(name,text,key="未確認")=>({name,key,normal:[text,"正式スキル名・詳細数値：未確認"],cooldown:"未確認",sourceIds:["official-dracula-video"]});
-  d.heroes.push({id:"dracula",role:"vanguard",name:"ドラキュラ",title:"ドラキュラ",en:"Dracula",portraitId:"dracula",thumbnail:"DR",
-    season:"Season 11.5",lastUpdated:s.updated,summary:"倒した敵の血から得るブラッドクリスタルで能力を強化するヴァンガード。",
-    statusLabel:"公式発表版",availability:"シーズン11.5で参戦。スキル欄は公式紹介映像に基づく概要です。正式スキル名・操作キー・数値は未確認。",
-    quickFacts:[{label:"基礎HP",value:"未確認"},{label:"ULT必要コスト",value:"未確認"}],
-    sourceIds:["official-dracula-dev","official-dracula-video","official-dracula-art"],skills:[
-      draft("ブラッドクリスタル","倒した敵の血から結晶を得て、能力を強化する。"),
-      draft("血による拘束","血を操って敵の動きを封じる。"),
-      draft("ブラッドシールド","血の盾を展開する。"),
-      draft("血の刃","血の刃を展開してエリアを制圧する。"),
-      draft("コウモリへの変身","コウモリに変身して敵の攻撃を回避する。"),
-      draft("眷属化・蘇生（ULT）","味方を眷属に変える。眷属は血を集め、ULT終了時に倒れた眷属が蘇生する。"),
-    ]});
+  d.sources.push({"id":"official-dracula-hero","label":"Marvel Rivals 公式ヒーロー詳細（ドラキュラ）","shortLabel":"公式ヒーロー","type":"公式","url":"https://www.marvelrivals.com/heroes/36d3yjxcefa4b/index.html"});
+  d.heroes.push({
+  "id": "dracula",
+  "role": "vanguard",
+  "name": "ドラキュラ",
+  "title": "ドラキュラ",
+  "en": "Dracula",
+  "portraitId": "dracula",
+  "thumbnail": "DR",
+  "season": "Season 11.5",
+  "lastUpdated": "2026-12-11",
+  "summary": "攻撃で吸血し、貯めたブラッドクリスタルで盾や飛行、血の刃を強化するヴァンガード。",
+  "statusLabel": "公式ヒーローデータ",
+  "quickFacts": [
+    {
+      "label": "基礎HP",
+      "value": "600"
+    },
+    {
+      "label": "移動速度",
+      "value": "6m/秒"
+    },
+    {
+      "label": "ULT必要コスト",
+      "value": "3,400"
+    }
+  ],
+  "sourceIds": [
+    "official-dracula-hero",
+    "official-dracula-dev",
+    "official-dracula-video",
+    "official-dracula-art"
+  ],
+  "skills": [
+    {
+      "name": "Alchemical Cleave",
+      "key": "左クリック",
+      "normal": [
+        "前方を斬る近接攻撃。ブラッドクリスタルを持つと射程が伸びる。",
+        "結晶0〜3個：1段目20×2、2段目42、3段目42ダメージ。4個以上：1段目24×2、2段目52、3段目52ダメージ。",
+        "射程：結晶なし8m、あり10m。6mから減衰し、10mで75%。",
+        "攻撃間隔：1段目0.6秒（2ヒット）、2段目0.6秒、3段目0.7秒。"
+      ],
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Crimson Surge",
+      "key": "右クリック",
+      "normal": [
+        "血の奔流を放ち、命中した敵を引き寄せて腐食を付与。",
+        "直撃70ダメージ、弾速80m/秒。腐食は20ダメージ/秒（2秒）。",
+        "8m以内の敵は自分の3m前方へ、8mを超える敵は自分の方向に5m引き寄せる。",
+        "発動間隔2秒。"
+      ],
+      "cooldown": "2チャージ（各8秒で回復）",
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Phantom Cloud",
+      "key": "Shift",
+      "normal": [
+        "コウモリの群れに変身し、被ダメージを40%軽減。半径5mの敵に45ダメージ/秒。",
+        "基本2秒。早期解除しなければ結晶を1個ずつ消費し、1個につき飛行が1秒延びる。",
+        "移動速度：基本／結晶1個で+40%、2個で+55%、3個以上で+70%。"
+      ],
+      "cooldown": "15秒",
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Scarlet Sacrament",
+      "key": "E",
+      "normal": [
+        "血の刃の陣を作り、内側の敵に20ダメージ/秒。半径8m・高さ4m、血のバリア耐久200。",
+        "境界を横切る敵に移動速度−25%（1秒）と腐食（20ダメージ/秒、2秒）。",
+        "基本3秒。早期解除しなければ結晶を1個ずつ消費し、1個につき2秒延長。消費ごとに最寄りの敵へ追尾渦を放つ。",
+        "消費数1／2／3個以上の渦：40／45／50ダメージ/秒、半径5／6／7m。持続1秒、速度10m/秒、追尾半径12.4m。"
+      ],
+      "cooldown": "15秒",
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Blood Shield",
+      "key": "F",
+      "normal": [
+        "結晶2個を消費し、耐久125の血の盾を張る。",
+        "持続は最大2秒。1秒経過後から毎秒150ずつ耐久が減る。"
+      ],
+      "cooldown": "2秒",
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Vampiric Thirst",
+      "key": "パッシブ",
+      "normal": [
+        "攻撃で与えたダメージの25%を吸血で回復し、その一部を血に変換する。",
+        "腐食ダメージの吸血による血の獲得倍率は10.75倍。血125で結晶1個、通常は最大5個。"
+      ],
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Eternal Night",
+      "key": "Q",
+      "normal": [
+        "半径15mの味方を眷属化。自身は移動速度+40%、吸血+15%。",
+        "眷属が与えたダメージと回復量の各15%でドラキュラが回復する。",
+        "持続10秒。終了までドラキュラが生存すると、倒れた眷属がそばで最大HPの50%で復活する。",
+        "必要エネルギー3,400。"
+      ],
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    }
+  ],
+  "teamups": [
+    {
+      "name": "Vampiric Verses",
+      "key": "C",
+      "cooldown": "15秒",
+      "lines": [
+        "基本効果：血の剣5本を放つ。1本35ダメージ、速度80m/秒。最大20m飛ぶか地形に当たると、その場で回転する。",
+        "回転は22.5ダメージ/秒、半径1.5m、持続2秒。飛翔・回転とも、同じ敵への複数ヒットは100%／60%／40%／30%／20%に減衰。命中時に腐食（20ダメージ/秒、2秒）。",
+        "ドクター・ストレンジ連携時：再入力で剣を呼び戻せる。帰還時も1本35ダメージ、速度80m/秒。複数ヒット減衰・腐食は同じ。"
+      ],
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    },
+    {
+      "name": "Feast of Fangs",
+      "key": "パッシブ",
+      "cooldown": "45秒",
+      "lines": [
+        "基本効果：HP50%未満になると、血を毎秒125獲得する（5秒）。",
+        "ウルヴァリン連携時：結晶上限が6個に増え、血の獲得が6秒に延びる（毎秒125）。"
+      ],
+      "sourceIds": [
+        "official-dracula-hero"
+      ]
+    }
+  ]
+});
   const find=(h,n,team)=> (team?h.teamups||[]:h.skills||[]).filter(x=>(x.en||x.name)===n);
   // These replacements are restricted to rows and effects called out in 11.5.
   // Existing historical data, tests, enhancement information and unrelated figures are retained.

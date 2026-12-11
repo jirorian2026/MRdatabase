@@ -347,7 +347,7 @@ a.source-pill:hover { text-decoration:underline; }
 
 /* Season 11.5: preserve the dark shell and mark only change values. */
 .s115-status{display:inline-block;box-sizing:border-box;padding:1px 7px;border:1px solid #a9bfdf66;border-radius:5px;color:#c1d6fd;white-space:nowrap;font-size:.78rem;line-height:1.5;vertical-align:middle;font-weight:750}
-.s115-primary{border-color:#83a9e8}
+.patch-entry.s115-primary,.patch-entry.s115-primary:hover{border-color:#8f1b21}
 .s115-primary.is-scheduled,.s115-primary.is-scheduled .s115-status{border-color:#8f1b21}
 .s115-primary.is-scheduled .s115-status{color:#8f1b21}
 .s115-tiny{display:inline-block;color:#c1d6fd;font-size:.72rem}

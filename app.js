@@ -123,11 +123,7 @@
             <button class="role-tab" data-role="all" aria-pressed="${selectedRole === "all"}">すべて</button>
             ${Object.entries(data.roles).map(([id, role]) => `<button class="role-tab ${role.color}" data-role="${id}" aria-pressed="${selectedRole === id}">${esc(role.label)}</button>`).join("")}
           </div>
-          ${s115 ? `<a class="patch-entry s115-primary${state115() === "適用予定" ? " is-scheduled" : ""}" href="${esc(patchUrl("season-11-5").href)}" data-patches>
-            <span>シーズン11.5の調整一覧</span>${status115()}</a>` : ""}
-          <a class="patch-entry" href="${esc(patchUrl().href)}" data-patches>
-            <span>シーズン11の調整一覧はこちら</span><span class="patch-entry-arrow" aria-hidden="true">→</span>
-          </a>
+          ${s115 ? `<a class="patch-entry s115-primary" href="${esc(patchUrl("season-11-5").href)}" data-patches>シーズン11.5の調整一覧はコチラ⇒</a>` : ""}
           <label class="search"><span aria-hidden="true">⌕</span><input id="hero-search" type="search" aria-label="キャラクターを検索" placeholder="キャラクターを検索" value="${esc(query)}"></label>
         </div>
         <div id="hero-groups">${heroCards()}</div>

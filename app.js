@@ -5,7 +5,7 @@
   const s115Source = "season-115";
   const status115 = () => `<span class="s115-status">${esc(state115())}</span>`;
   const date115 = () => s115.appliesAt
-    ? new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",dateStyle:"medium",timeStyle:"short"}).format(new Date(s115.appliesAt)) + " JST"
+    ? new Intl.DateTimeFormat("ja-JP",{timeZone:"Asia/Tokyo",dateStyle:"medium",timeStyle:"short"}).format(new Date(s115.appliesAt)) + " JST（プレイ開始）"
     : "12月11日（UTC）、適用時刻は未確認";
   const changes115 = (hero) => s115?.matchups[hero.id] || [];
   const directoryLegend115 = () => `<p class="patch-legend"><span class="history-buff">強化</span><span class="history-nerf">弱体化・削除</span><span class="history-new">新規効果</span><span>変更前 → 変更後</span></p>`;
@@ -29,6 +29,7 @@
     return esc(value);
   };
   const summary115 = rows => `<dl class="patch-summary s115-summary">${rows.map(c=>`<div><dt>${c.key ? `<kbd>${esc(c.key)}</kbd> `:""}${esc(c.ability)}${c.teamUp ? `<small class="s115-condition">${esc(c.teamUp)}選択時のみ</small>`:""}</dt><dd>${change115Text(c)}</dd></div>`).join("")}</dl>`;
+  const fixes115 = () => `<section class="content-block notice-block" aria-labelledby="fixes-115-title"><h3 id="fixes-115-title">公式パッチノート：スキル・操作の仕様変更と不具合修正</h3><dl class="patch-summary s115-summary">${s115.fixes.map(([hero, change]) => `<div><dt>${esc(hero)}</dt><dd>${esc(change)}</dd></div>`).join("")}</dl><p><a class="source-pill" href="${esc(s115.releaseNotes)}" target="_blank" rel="noreferrer">11.5 公式パッチノート ↗</a></p></section>`;
   const versionLink115 = () => `<a class="source-pill" href="${esc(s115.url)}" target="_blank" rel="noreferrer">11.5 公式バランスノート</a>`;
 
   let selectedRole = "all";
@@ -258,8 +259,9 @@
       <nav class="breadcrumb" aria-label="現在のページ"><a href="${esc(heroUrl().href)}" data-home>← キャラクター一覧</a><span>/</span><strong>シーズン${is115 ? "11.5" : "11"}の調整一覧</strong></nav>
       <div class="patch-directory-heading"><h2 id="patch-directory-title">シーズン${is115 ? "11.5" : "11"}の調整一覧</h2>
       ${is115 ? `<p>${status115()} 対象 ${changedHeroes.length}件（デッドプールはロール別）／ ${esc(date115())} ／ 更新 ${esc(s115.updated)}</p>
-      ${versionLink115()} <small>調整理由は公式ノートの要約</small> ${directoryLegend115()}<p class="s115-source-note">注：ゴアの Living Abyss の変更前CDは、公式11.5ノートの12秒と既存スキル表の13秒で不一致。現行ゲームでの値は要確認。</p> <a class="source-pill" href="${esc(patchUrl().href)}" data-patches>シーズン11の調整一覧</a>`
+      ${versionLink115()} <small>調整理由は公式ノートの要約</small> ${directoryLegend115()}<p class="s115-source-note">注：ゴアの Living Abyss の変更前CDは、公式11.5ノートでは12秒、旧スキル表では13秒。変更後は公式ノート記載の15秒を反映。</p> <a class="source-pill" href="${esc(patchUrl().href)}" data-patches>シーズン11の調整一覧</a>`
       : `${patchLegend()}${s115 ? `<a class="source-pill" href="${esc(patchUrl("season-11-5").href)}" data-patches>シーズン11.5の調整一覧</a>` : ""}`}</div>
+      ${is115 ? fixes115() : ""}
       ${sections || '<p class="empty">調整内容はまだ登録されていません。</p>'}
       ${footer()}
     </main>`;

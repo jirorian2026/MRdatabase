@@ -3,8 +3,21 @@ window.MR_S115 = {
   "url": "https://www.marvelrivals.com/balancepost/20261208/41667_1322307.html",
   "dev": "https://www.marvelrivals.com/m/devdiaries/20261209/40954_1322406.html",
   "date": "2026-12-11",
-  "updated": "2026-12-09",
-  "appliesAt": null,
+  "updated": "2026-12-11",
+  "appliesAt": "2026-12-11T20:00:00+09:00",
+  "releaseNotes": "https://www.marvelrivals.com/gameupdate/20261209/41548_1322474.html",
+  "fixes": [
+    ["デアデビル", "Radar Senseで敵の検知・強調表示が時々行われない不具合を修正。"],
+    ["ジェフ／ヒューマン・トーチ", "ジェフのウルトで敵のヒューマン・トーチを飲み込んだ際に、トーチ側で表示・動作異常が起こることがある不具合を修正。"],
+    ["ミスター・ファンタスティック／ザ・シング", "連携技Brawling Punchの攻撃判定が、腕の表示と異なり召喚物をすり抜けていた不具合を修正。"],
+    ["ルナ・スノー", "倒された後に飛翔中のAbsolute Zeroが命中すると、ボーナスHPが表示されることがある不具合を修正。"],
+    ["クローク＆ダガー", "連携技Oblivion Shroudの打ち上げで敵のスキルを意図せず0.5秒封じていた不具合を修正。"],
+    ["ジェフ／ヴェノム", "連携技Guardian of the Deepの通常・強化効果が、敵のバリア越しに味方へ届く不具合を修正。"],
+    ["壁登り対応ヒーロー", "壁への取り付きと登れる角度を調整。スパイダーマンとヴェノムに、壁に取り付いた際に壁走りを優先する設定を追加（初期値OFF）。"],
+    ["行動妨害とPhased状態", "高遅延時の判定順を、サーバー上の実際のスキル発動時刻に合わせるよう最適化。"],
+    ["ヒューマン・トーチ", "近距離で照準と合うよう通常攻撃の発射位置を調整。"],
+    ["デッドプール", "コントローラーでSlice and Dice!の割り当てを解除してから初期設定に戻すと、ページをめくるボタンの案内が消える不具合を修正。"]
+  ],
   "reasons": {
     "captain-america": "機動力の高いほかのタンクに比べて火力が不足し、盾を下げた後の復帰も遅かった。対処しづらい近接連打ではなく盾投げを強め、次の仕掛けに移りやすくする。",
     "deadpool-vanguard": "育成が想定より遅く、弱い時間が長かったため必要経験値を減らす。敵の視界妨害を軽くし、横ダッシュが頭踏みの縦跳びになっても再使用まで待ちすぎないようにする。",
@@ -1270,8 +1283,8 @@ window.MR_S115 = {
   d.portraits.dracula={image:"./assets/dracula-close.jpg?v=115-1",source:"https://bsky.app/profile/marvelrivalsglobal.bsky.social/post/3n46d6k73xs23"};
   const draft=(name,text,key="未確認")=>({name,key,normal:[text,"正式スキル名・詳細数値：未確認"],cooldown:"未確認",sourceIds:["official-dracula-video"]});
   d.heroes.push({id:"dracula",role:"vanguard",name:"ドラキュラ",title:"ドラキュラ",en:"Dracula",portraitId:"dracula",thumbnail:"DR",
-    preview115:true,season:"Season 11.5",lastUpdated:s.updated,summary:"倒した敵の血から得るブラッドクリスタルで能力を強化するヴァンガード。",
-    statusLabel:"公式発表版",availability:"公式映像で確認できた能力のみ掲載。スキル名は説明用の仮表記。操作キー・数値は正式資料が出るまで未確認。",
+    season:"Season 11.5",lastUpdated:s.updated,summary:"倒した敵の血から得るブラッドクリスタルで能力を強化するヴァンガード。",
+    statusLabel:"公式発表版",availability:"シーズン11.5で参戦。スキル欄は公式紹介映像に基づく概要です。正式スキル名・操作キー・数値は未確認。",
     quickFacts:[{label:"基礎HP",value:"未確認"},{label:"ULT必要コスト",value:"未確認"}],
     sourceIds:["official-dracula-dev","official-dracula-video","official-dracula-art"],skills:[
       draft("ブラッドクリスタル","倒した敵の血から結晶を得て、能力を強化する。"),
@@ -1281,7 +1294,7 @@ window.MR_S115 = {
       draft("コウモリへの変身","コウモリに変身して敵の攻撃を回避する。"),
       draft("眷属化・蘇生（ULT）","味方を眷属に変える。眷属は血を集め、ULT終了時に倒れた眷属が蘇生する。"),
     ]});
-  const find=(h,n,team)=> (team?h.teamups:h.skills).filter(x=>(x.en||x.name)===n);
+  const find=(h,n,team)=> (team?h.teamups||[]:h.skills||[]).filter(x=>(x.en||x.name)===n);
   // These replacements are restricted to rows and effects called out in 11.5.
   // Existing historical data, tests, enhancement information and unrelated figures are retained.
   const patches={

@@ -1278,9 +1278,9 @@ window.MR_S115 = {
     {id:official,label:"Marvel Rivals 公式バランス調整（Season 11.5）",shortLabel:"11.5調整",type:"公式",date:"2026-12-08",url:s.url},
     {id:"official-dracula-dev",label:"Marvel Rivals 公式 Dev Vision Vol. 24（ドラキュラ）",shortLabel:"公式発表",type:"公式",date:"2026-12-09",url:s.dev},
     {id:"official-dracula-video",label:"Marvel Rivals 公式 Dev Vision Vol. 24（ドラキュラ紹介部分）",shortLabel:"公式映像",type:"公式",url:"https://www.youtube.com/watch?v=LUOp6aA1owI&t=95s"},
-    {id:"official-dracula-art",label:"Marvel Rivals 公式投稿（ドラキュラ画像）",shortLabel:"画像",type:"公式",url:"https://bsky.app/profile/marvelrivalsglobal.bsky.social/post/3n46d6k73xs23"}
+    {id:"official-dracula-art",label:"Marvel Rivals 公式ヒーロー画像（ドラキュラ）",shortLabel:"画像",type:"公式",url:"https://www.marvelrivals.com/pc/gw/20261012144108/img/heroes/36d3yjxcefa4b/card-image_56e0a277.png"}
   );
-  d.portraits.dracula={image:"./assets/dracula-close.jpg?v=115-1",source:"https://bsky.app/profile/marvelrivalsglobal.bsky.social/post/3n46d6k73xs23"};
+  d.portraits.dracula={image:"./assets/dracula-portrait.png",source:"https://www.marvelrivals.com/heroes/36d3yjxcefa4b/index.html"};
   d.sources.push({"id":"official-dracula-hero","label":"Marvel Rivals 公式ヒーロー詳細（ドラキュラ）","shortLabel":"公式ヒーロー","type":"公式","url":"https://www.marvelrivals.com/heroes/36d3yjxcefa4b/index.html"});
   d.heroes.push({
   "id": "dracula",
